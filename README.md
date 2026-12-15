@@ -52,7 +52,7 @@ ansible_become=true
 ansible_become_method=sudo
 ```
 
-Снимок конфигурации: ![Конфигурация inventory.ini](screenshots/01_inventory.png).
+Снимок конфигурации: ![Конфигурация inventory.ini](01_inventory.png).
 
 ### 2. Подготовка списка целей
 
