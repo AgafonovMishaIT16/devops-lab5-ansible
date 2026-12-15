@@ -15,26 +15,6 @@
 
 Для подключения используется пользователь `runner`, повышение привилегий выполняется через `sudo`.
 
-## Структура репозитория
-
-```text
-ansible-advanced-lab5/
-├── README.md
-├── inventory.ini
-├── playbook.yml
-├── targets.txt
-├── report.docx
-└── screenshots/
-    ├── 01_inventory.png
-    ├── 02_playbook_tasks.png
-    ├── 03_playbook_header_and_tasks.png
-    ├── 04_targets.png
-    ├── 05_playbook_execution_start.png
-    ├── 06_nmap_results.png
-    ├── 07_nmap_results_second_target.png
-    └── 08_play_recap.png
-```
-
 ## Ход выполнения работы
 
 ### 1. Подготовка inventory.ini
@@ -63,7 +43,7 @@ ansible_become_method=sudo
 10.0.2.17
 ```
 
-Снимок файла: ![Список целевых IP-адресов в targets.txt](screenshots/04_targets.png).
+Снимок файла: ![Список целевых IP-адресов в targets.txt](04_targets.png).
 
 ### 3. Создание Ansible Playbook
 
@@ -110,7 +90,7 @@ ansible_become_method=sudo
 
 Используется вариант, при котором файл целей читается локально на управляющем узле, а адреса передаются в задачи циклом `loop`.
 
-Снимки плейбука: ![Задачи Ansible Playbook](screenshots/02_playbook_tasks.png) и ![Заголовок и задачи Ansible Playbook](screenshots/03_playbook_header_and_tasks.png).
+Снимки плейбука: ![Задачи Ansible Playbook](02_playbook_tasks.png) и ![Заголовок и задачи Ansible Playbook](03_playbook_header_and_tasks.png).
 
 ### 4. Запуск плейбука
 
@@ -122,7 +102,7 @@ ansible-playbook -i inventory.ini playbook.yml
 
 Во время выполнения Ansible последовательно устанавливает Nmap, выводит список целей, запускает сканирование с каждого управляемого узла и отображает собранные результаты.
 
-Снимок выполнения: ![Запуск Ansible Playbook](screenshots/05_playbook_execution_start.png).
+Снимок выполнения: ![Запуск Ansible Playbook](05_playbook_execution_start.png).
 
 ### 5. Анализ результатов сканирования
 
@@ -131,8 +111,8 @@ ansible-playbook -i inventory.ini playbook.yml
 Сканирование выполняется с двух управляемых узлов по двум адресам из файла `targets.txt`. Поэтому в сумме выполняются четыре проверки: каждая управляемая машина проверяет оба адреса.
 
 Фрагменты вывода Nmap приведены на снимках:
-- ![Результаты сканирования Nmap](screenshots/06_nmap_results.png);
-- ![Результаты сканирования второго целевого узла](screenshots/07_nmap_results_second_target.png).
+- ![Результаты сканирования Nmap](06_nmap_results.png);
+- ![Результаты сканирования второго целевого узла](07_nmap_results_second_target.png).
 
 ### 6. Итог выполнения
 
@@ -145,14 +125,10 @@ ansible-playbook -i inventory.ini playbook.yml
 
 Нулевые значения `unreachable` и `failed` подтверждают, что плейбук завершился без ошибок и оба управляемых узла успешно обработали задачи.
 
-Снимок итоговой сводки: ![Итоговая сводка PLAY RECAP](screenshots/08_play_recap.png).
+Снимок итоговой сводки: ![Итоговая сводка PLAY RECAP](08_play_recap.png).
 
 ## Вывод
 
 В ходе лабораторной работы был создан и выполнен Ansible Playbook для автоматизированной установки Nmap и сканирования заданных узлов. Список целей считывался с управляющего узла из файла `targets.txt` с помощью `lookup` и передавался задачам через цикл `loop`. Результаты выполнения команд сохранялись с помощью `register` в переменную `scan_results` и выводились через `debug`.
 
 В результате сканирование было выполнено с обоих управляемых узлов по двум целевым IP-адресам. В выводе Nmap для TCP-порта 80 зафиксировано состояние `open`. Итоговый `PLAY RECAP` показал `failed=0` и `unreachable=0` для обоих узлов. Цель лабораторной работы достигнута.
-
-## Использованные материалы
-
-- Учебная презентация «Ansible Advanced», разделы о подготовке списка целей, установке Nmap, чтении файла целей через `lookup`, запуске сканирования и выводе результатов (слайды 42–49).
