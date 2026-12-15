@@ -1,0 +1,29 @@
+---
+- name: Ansible Advanced - NMAP
+  hosts: webservers
+  remote_user: runner
+  become: true
+  become_method: sudo
+  gather_facts: false
+
+  tasks:
+    - name: Install NMAP
+      ansible.builtin.apt:
+        name: nmap
+        state: present
+        update_cache: true
+
+    - name: Show targets
+      ansible.builtin.debug:
+        msg: "{{ item }}"
+      loop: "{{ lookup('file', './targets.txt').splitlines() }}"
+
+    - name: Run NMAP
+      ansible.builtin.shell: "nmap {{ item }} -p 80 -oG -"
+      loop: "{{ lookup('file', './targets.txt').splitlines() }}"
+      register: scan_results
+
+    - name: Nmap output
+      ansible.builtin.debug:
+        msg: "{{ item.stdout_lines }}"
+      loop: "{{ scan_results.results }}"
